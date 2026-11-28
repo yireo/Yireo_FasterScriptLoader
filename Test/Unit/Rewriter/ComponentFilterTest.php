@@ -34,6 +34,10 @@ class ComponentFilterTest extends TestCase
             "foo\n",
             'foo bar',
             'foo/',
+            'require!Vendor_Module/js/foo',
+            'Vendor_Module/js/foo?x=1',
+            'Vendor_Module/js/foo#bar',
+            'Vendor_Module//js',
         ];
 
         foreach ($components as $component) {
@@ -46,5 +50,23 @@ class ComponentFilterTest extends TestCase
         $componentFilter = new ComponentFilter(['mage/gallery/gallery']);
         $this->assertFalse($componentFilter->isAllowed('mage/gallery/gallery'));
         $this->assertTrue($componentFilter->isAllowed('mage/gallery/other'));
+    }
+
+    public function testSkippedComponentsMatchExactly(): void
+    {
+        $componentFilter = new ComponentFilter(['catalogAddToCart', 'Magento_Swatches/js/swatch-renderer']);
+        $this->assertFalse($componentFilter->isAllowed('catalogAddToCart'));
+        $this->assertTrue($componentFilter->isAllowed('catalogaddtocart'));
+        $this->assertTrue($componentFilter->isAllowed('catalogAddToCart2'));
+        $this->assertFalse($componentFilter->isAllowed('Magento_Swatches/js/swatch-renderer'));
+        $this->assertTrue($componentFilter->isAllowed('Magento_Swatches/js/swatch-renderer-mixin'));
+    }
+
+    public function testComponentShapesAreAllowed(): void
+    {
+        $componentFilter = new ComponentFilter();
+        foreach (['a', 'Vendor_Module/js/deep/nested/path/component', 'Vendor_Module/js/v1.2.min', 'mage/apply/main'] as $component) {
+            $this->assertTrue($componentFilter->isAllowed($component), $component);
+        }
     }
 }
