@@ -70,7 +70,7 @@ class MageInitRewriter
 
         $xpath = new DOMXPath($document);
         $plans = array_merge(
-            $this->getAttributePlans($xpath, $marker, 'fsl-' . $nonce . '-'),
+            $this->getAttributePlans($xpath, $marker, $nonce . '-'),
             $this->getScriptPlans($xpath, $marker)
         );
 
@@ -88,7 +88,7 @@ class MageInitRewriter
             return $html;
         }
 
-        $script = $this->secureHtmlRenderer->renderTag('script', [], implode("\n", $lines), false);
+        $script = $this->secureHtmlRenderer->renderTag('script', [], 'fsl([' . implode(",\n", $lines) . ']);', false);
 
         return substr_replace($rewrittenHtml, $script, $position, 0);
     }
@@ -163,9 +163,8 @@ class MageInitRewriter
                 continue;
             }
 
-            $elementId = $element->getAttribute('id');
-            $newId = $elementId === '' ? $idPrefix . $idCounter++ : null;
-            $target = ['id' => $newId ?? $elementId];
+            $fslId = $idPrefix . $idCounter++;
+            $target = ['fslId' => $fslId];
 
             $lines = [];
             $remaining = [];
@@ -188,9 +187,7 @@ class MageInitRewriter
                 $replacement[] = 'data-mage-init="' . $this->escapeAttribute($this->encode((object)$remaining)) . '"';
             }
 
-            if ($newId !== null) {
-                $replacement[] = 'id="' . $this->escapeAttribute($newId) . '"';
-            }
+            $replacement[] = 'data-fsl-id="' . $this->escapeAttribute($fslId) . '"';
 
             $indexes = $item['indexes'];
             sort($indexes);
@@ -366,12 +363,7 @@ class MageInitRewriter
         }
 
         try {
-            return sprintf(
-                'require([%1$s, "jquery"], function (fn, $) { fsl(%1$s, fn, %2$s, %3$s, $); });',
-                $this->encode($component),
-                $this->encode($configuration),
-                $this->encode($target)
-            );
+            return $this->encode(['component' => $component, 'config' => $configuration, 'target' => $target]);
         } catch (JsonException) {
             return null;
         }

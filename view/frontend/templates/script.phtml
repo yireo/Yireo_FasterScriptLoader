@@ -9,34 +9,140 @@ use Magento\Framework\View\Helper\SecureHtmlRenderer;
 /** @var SecureHtmlRenderer $secureRenderer */
 ?>
 <?php $scriptString = <<<'script'
-function fsl(component, fn, config, target, $) {
-    if (fn && typeof fn === 'object' && typeof fn[component] === 'function') {
-        fn = fn[component].bind(fn);
-    }
+function fsl(entries) {
+    require(['jquery'], function ($) {
+        var elements = [],
+            items = [],
+            virtuals = [];
 
-    if (typeof fn !== 'function') {
-        return;
-    }
+        function getItem(element) {
+            var index = elements.indexOf(element);
 
-    if (target.id !== undefined) {
-        fn(config, document.getElementById(target.id));
-        return;
-    }
+            if (index === -1) {
+                elements.push(element);
+                items.push({el: element, data: {}});
+                index = elements.length - 1;
+            }
 
-    if (target.selector === '*') {
-        fn(config, false);
-        return;
-    }
+            return items[index];
+        }
 
-    var elements = [];
-    try {
-        elements = $.find(target.selector);
-    } catch (error) {
-        return;
-    }
+        function merge(item, component, config) {
+            var data = item.data;
 
-    elements.forEach(function (element) {
-        fn(config, element);
+            if (config && typeof config === 'object' && Object.prototype.hasOwnProperty.call(config, 'mixins')) {
+                data[component] = data[component] || {};
+                data[component].mixins = (data[component].mixins || []).concat(config.mixins);
+                delete config.mixins;
+            }
+
+            var components = {};
+            components[component] = config;
+            $.extend(true, data, components);
+        }
+
+        function init(element, config, component) {
+            require([component], function (fn) {
+                var $el;
+
+                if (fn && typeof fn === 'object' && typeof fn[component] === 'function') {
+                    fn = fn[component].bind(fn);
+                }
+
+                if (typeof fn === 'function') {
+                    fn = fn.bind(null, config, element);
+                } else {
+                    $el = $(element);
+                    fn = typeof $el[component] === 'function' ? $el[component].bind($el, config) : null;
+                }
+
+                if (fn) {
+                    setTimeout(fn);
+                }
+            }, function (error) {
+                if ('console' in window && typeof window.console.error === 'function') {
+                    console.error(error);
+                }
+
+                return true;
+            });
+        }
+
+        function apply(element, data) {
+            Object.keys(data).forEach(function (component) {
+                var config = data[component];
+
+                if (config && Array.isArray(config.mixins)) {
+                    require(config.mixins, function () {
+                        var i;
+
+                        for (i = 0; i < arguments.length; i++) {
+                            $.extend(true, data[component], arguments[i](data[component], element));
+                        }
+
+                        delete config.mixins;
+                        init(element, config, component);
+                    }, function (error) {
+                        if ('console' in window && typeof window.console.error === 'function') {
+                            console.error(error);
+                        }
+
+                        return true;
+                    });
+
+                    return;
+                }
+
+                init(element, config, component);
+            });
+        }
+
+        entries.forEach(function (entry) {
+            var element;
+
+            if (entry.target.fslId === undefined) {
+                return;
+            }
+
+            element = document.querySelector('[data-fsl-id="' + entry.target.fslId + '"]');
+            if (element) {
+                merge(getItem(element), entry.component, entry.config);
+            }
+        });
+
+        entries.forEach(function (entry) {
+            var nodes = [],
+                virtual = {};
+
+            if (entry.target.selector === undefined) {
+                return;
+            }
+
+            if (entry.target.selector === '*') {
+                virtual[entry.component] = entry.config;
+                virtuals.push({el: false, data: virtual});
+
+                return;
+            }
+
+            try {
+                nodes = document.querySelectorAll(entry.target.selector);
+            } catch (error) {
+                return;
+            }
+
+            Array.prototype.forEach.call(nodes, function (element) {
+                merge(getItem(element), entry.component, $.extend(true, {}, {value: entry.config}).value);
+            });
+        });
+
+        items.sort(function (a, b) {
+            return a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+        });
+
+        items.concat(virtuals).forEach(function (item) {
+            apply(item.el, item.data);
+        });
     });
 }
 script;
