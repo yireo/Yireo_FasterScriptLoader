@@ -8,12 +8,14 @@ use Magento\Framework\App\Response\Http as HttpResponse;
 use Magento\Framework\App\Response\HttpInterface as HttpResponseInterface;
 use Magento\Framework\View\Result\Page;
 use Yireo\FasterScriptLoader\Rewriter\MageInitRewriter;
+use Yireo\FasterScriptLoader\Theme\IsHyvaTheme;
 
 class RewriteMageInitInPage
 {
     public function __construct(
         private readonly MageInitRewriter $mageInitRewriter,
-        private readonly RequestInterface $request
+        private readonly RequestInterface $request,
+        private readonly IsHyvaTheme $isHyvaTheme
     ) {
     }
 
@@ -28,6 +30,10 @@ class RewriteMageInitInPage
         }
 
         if (!$this->isHtmlResponse($response)) {
+            return $result;
+        }
+
+        if ($this->isHyvaTheme->execute()) {
             return $result;
         }
 
