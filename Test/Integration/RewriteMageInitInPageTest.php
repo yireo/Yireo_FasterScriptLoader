@@ -42,7 +42,8 @@ class RewriteMageInitInPageTest extends TestCase
 
         $body = (string)$response->getBody();
         $this->assertStringNotContainsString('data-mage-init', $body);
-        $this->assertStringContainsString('fsl("collapsible", fn, {}, {"id":"foo"}, $)', $body);
+        $this->assertMatchesRegularExpression('#<div id="foo" data-fsl-id="([a-f0-9]{12}-0)"></div>#', $body);
+        $this->assertStringContainsString('fsl([{"component":"collapsible","config":{},"target":{"fslId":"', $body);
     }
 
     public function testJsonResponseIsNotModified(): void
