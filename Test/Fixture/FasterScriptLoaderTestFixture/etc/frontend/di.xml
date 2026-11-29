@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Yireo\FasterScriptLoader\Rewriter\ComponentFilter">
+        <arguments>
+            <argument name="skippedComponents" xsi:type="array">
+                <item name="fixture_skipped" xsi:type="string">Yireo_FasterScriptLoaderTestFixture/js/skipped</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

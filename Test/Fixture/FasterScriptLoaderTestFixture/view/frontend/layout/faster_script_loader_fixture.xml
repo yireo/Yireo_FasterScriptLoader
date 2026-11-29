@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block name="yireo_faster_script_loader_fixture" template="Yireo_FasterScriptLoaderTestFixture::fixture.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,21 @@
+<?php declare(strict_types=1);
+?>
+<div id="fsl-fixture">
+    <div id="fsl-with-id" data-mage-init='{"Yireo_FasterScriptLoaderTestFixture/js/recorder":{"name":"with-id"}}'></div>
+    <div class="fsl-without-id" data-mage-init='{"Yireo_FasterScriptLoaderTestFixture/js/recorder":{"name":"without-id"}}'></div>
+    <div id="fsl-duplicate" class="fsl-duplicate-1" data-mage-init='{"Yireo_FasterScriptLoaderTestFixture/js/recorder":{"name":"duplicate-1"}}'></div>
+    <div id="fsl-duplicate" class="fsl-duplicate-2" data-mage-init='{"Yireo_FasterScriptLoaderTestFixture/js/recorder":{"name":"duplicate-2"}}'></div>
+    <div class="fsl-class"></div>
+    <div class="fsl-class"></div>
+    <div class="fsl-class"></div>
+    <script type="text/x-magento-init">{".fsl-class":{"Yireo_FasterScriptLoaderTestFixture/js/recorder":{"name":"class"}}}</script>
+    <script type="text/x-magento-init">{"*":{"Yireo_FasterScriptLoaderTestFixture/js/recorder":{"name":"virtual"}}}</script>
+    <div id="fsl-object" data-mage-init='{"Yireo_FasterScriptLoaderTestFixture/js/object":{"name":"object"}}'></div>
+    <div id="fsl-plugin" data-mage-init='{"Yireo_FasterScriptLoaderTestFixture/js/plugin":{"name":"plugin"}}'></div>
+    <div id="fsl-mixin" data-mage-init='{"Yireo_FasterScriptLoaderTestFixture/js/recorder":{"name":"mixin","mixins":["Yireo_FasterScriptLoaderTestFixture/js/mixin"]}}'></div>
+    <div id="fsl-merge" data-mage-init='{"Yireo_FasterScriptLoaderTestFixture/js/recorder":{"name":"merge","a":1,"nested":{"x":1}}}'></div>
+    <script type="text/x-magento-init">{"#fsl-merge":{"Yireo_FasterScriptLoaderTestFixture/js/recorder":{"b":2,"nested":{"y":2}}}}</script>
+    <div id="fsl-missing" data-mage-init='{"Yireo_FasterScriptLoaderTestFixture/js/missing":{"name":"missing"}}'></div>
+    <div id="fsl-after-missing" data-mage-init='{"Yireo_FasterScriptLoaderTestFixture/js/recorder":{"name":"after-missing"}}'></div>
+    <div id="fsl-skipped" data-mage-init='{"Yireo_FasterScriptLoaderTestFixture/js/skipped":{"name":"skipped"}}'></div>
+</div>
