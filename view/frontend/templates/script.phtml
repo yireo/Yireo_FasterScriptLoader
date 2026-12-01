@@ -33,7 +33,7 @@ function fsl(entries) {
             if (config && typeof config === 'object' && Object.prototype.hasOwnProperty.call(config, 'mixins')) {
                 data[component] = data[component] || {};
                 data[component].mixins = (data[component].mixins || []).concat(config.mixins);
-                delete config.mixins;
+                Reflect.deleteProperty(config, 'mixins');
             }
 
             var components = {};
@@ -80,7 +80,7 @@ function fsl(entries) {
                             $.extend(true, data[component], arguments[i](data[component], element));
                         }
 
-                        delete config.mixins;
+                        Reflect.deleteProperty(config, 'mixins');
                         init(element, config, component);
                     }, function (error) {
                         if ('console' in window && typeof window.console.error === 'function') {
