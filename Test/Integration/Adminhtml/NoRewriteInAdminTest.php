@@ -2,6 +2,7 @@
 
 namespace Yireo\FasterScriptLoader\Test\Integration\Adminhtml;
 
+use Magento\Framework\App\Response\Http as HttpResponse;
 use Magento\TestFramework\TestCase\AbstractBackendController;
 
 /**
@@ -12,7 +13,9 @@ class NoRewriteInAdminTest extends AbstractBackendController
     public function testAdminPageIsNotRewritten(): void
     {
         $this->dispatch('backend/admin/dashboard/index');
-        $body = (string)$this->getResponse()->getBody();
+        $response = $this->getResponse();
+        $this->assertInstanceOf(HttpResponse::class, $response);
+        $body = (string)$response->getBody();
 
         $this->assertStringContainsString('</body>', $body);
         $this->assertTrue(

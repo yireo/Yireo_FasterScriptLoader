@@ -3,6 +3,7 @@
 namespace Yireo\FasterScriptLoader\Test\Integration;
 
 use DOMDocument;
+use DOMElement;
 use DOMXPath;
 use Magento\Catalog\Api\ProductRepositoryInterface;
 use Magento\Framework\App\Response\Http as HttpResponse;
@@ -71,9 +72,9 @@ class PageRenderTest extends AbstractController
 
         $remainingComponents = $this->getRemainingComponents($body);
         $this->assertContains('mage/gallery/gallery', $remainingComponents);
-        $this->assertContains('catalogAddToCart', $remainingComponents);
+        $this->assertContains('Magento_Catalog/js/validate-product', $remainingComponents);
         $this->assertNotContains('mage/gallery/gallery', array_column($this->getEntries($body), 'component'));
-        $this->assertNotContains('catalogAddToCart', array_column($this->getEntries($body), 'component'));
+        $this->assertNotContains('Magento_Catalog/js/validate-product', array_column($this->getEntries($body), 'component'));
         $this->assertDoesNotMatchRegularExpression(self::MARKER_PATTERN, $body);
     }
 
@@ -146,6 +147,10 @@ class PageRenderTest extends AbstractController
         $xpath = new DOMXPath($document);
         $components = [];
         foreach ($xpath->query('//*[@data-mage-init]') ?: [] as $element) {
+            if (!$element instanceof DOMElement) {
+                continue;
+            }
+
             $data = json_decode($element->getAttribute('data-mage-init'), true);
             $components = array_merge($components, array_keys(is_array($data) ? $data : []));
         }
