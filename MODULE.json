@@ -2,6 +2,7 @@
     "module_name": "Yireo_FasterScriptLoader",
     "composer_name": "yireo/magento2-faster-script-loader",
     "sequence": [
+        "Hyva_Theme",
         "Magento_Store"
     ],
     "phpcs_severity": "9",
