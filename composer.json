@@ -14,8 +14,13 @@
         "psr/log": "^1.0 || ^2.0 || ^3.0"
     },
     "require-dev": {
+        "laminas/laminas-http": "^2.24",
+        "magento/module-theme": "^101.1",
         "phpunit/phpunit": "^9.5 || ^10.5 || ^11.0 || ^12.0",
         "yireo/magento2-integration-test-helper": "~0.0"
+    },
+    "suggest": {
+        "hyva-themes/magento2-theme-module": "Skips rewriting on Hyva themes"
     },
     "license": "OSL-3.0",
     "autoload": {
