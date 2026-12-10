@@ -15,6 +15,7 @@
     },
     "require-dev": {
         "laminas/laminas-http": "^2.24",
+        "loki/magento2-functional-tests": "@dev",
         "magento/module-theme": "^101.1",
         "phpunit/phpunit": "^9.5 || ^10.5 || ^11.0 || ^12.0",
         "yireo/magento2-integration-test-helper": "~0.0"
