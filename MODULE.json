@@ -16,13 +16,14 @@
     "skip_magento_versions": [],
     "skip_css_utils": false,
     "modules": [
+        "Hyva_Theme",
         "Magento_Store"
     ],
     "components": [],
     "config": [],
     "tests": {
-        "unit": 18,
-        "integration": 6,
-        "functional": 0
+        "unit": 44,
+        "integration": 18,
+        "functional": 14
     }
 }
