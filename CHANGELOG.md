@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.2] - 10 December 2026
+### Changed
+- `Hyva_Theme` is declared as a soft module dependency (module sequence), ignored when Hyvä is not installed
+
+### Fixed
+- Components are initialized on the right elements even when a page contains duplicate element ids, because elements are now targeted via a generated `data-fsl-id` attribute
+- Components are initialized like `mage/apply` does: `x-magento-init` config is merged into element config, mixins are applied, jQuery plugins are used as fallback, load errors are logged and initialization is deferred
+- On Hyvä themes, markup is no longer rewritten and no loader script is added, preventing JavaScript errors because Hyvä has no RequireJS
+- The loader script no longer triggers a PHPCS raw SQL false positive
+
 ## [0.0.1] - 27 November 2026
 ### Added
 - Rewrites `data-mage-init` attributes and `x-magento-init` scripts into direct RequireJS calls so page scripts load faster
